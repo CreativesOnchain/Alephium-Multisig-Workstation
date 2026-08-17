@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+artifacts/ts/
+
+# Environment & secrets
+.env
+.env.*
+fixtures/signer-keys.json
+
+# Alephium local cache
+.alephium/
+
+# Project brief (private)
+Alephium 1st.txt
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

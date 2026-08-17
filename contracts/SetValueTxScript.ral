@@ -1,0 +1,6 @@
+TxScript SetValue(
+    counter: AdminCounter,
+    newValue: U256
+) {
+    counter.setValue(newValue)
+}

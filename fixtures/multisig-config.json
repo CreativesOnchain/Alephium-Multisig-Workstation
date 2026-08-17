@@ -1,0 +1,23 @@
+{
+  "threshold": 2,
+  "totalSigners": 3,
+  "group": 0,
+  "address": "WyJqz1mEWdVFFyhspnRvvYBi3k5EnfRv3ZqgP2wbB1zscrX9cXQEJxCpy3H8FHTM5247VSsRjHmNWR7Aht8MNdea8wGPdy9AKp3jK3T2EQdxwt2dBZeyfgtVMmWMJjwi1mPeiM",
+  "signers": [
+    {
+      "index": 0,
+      "publicKey": "02680bac3aa4830c1ee1a9f4cbc4d36350dcb22c04c465d19636ea2e28a9078920",
+      "address": ""
+    },
+    {
+      "index": 1,
+      "publicKey": "025a1d2a4602b0ab975a49800892a0a13f7b7fe44762277a6158fea0a455bc021b",
+      "address": ""
+    },
+    {
+      "index": 2,
+      "publicKey": "02f166221a2e1dfa14c878257731e04050d876fd29eff187bdea4fa88371f9c6d4",
+      "address": ""
+    }
+  ]
+}

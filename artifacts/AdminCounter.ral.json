@@ -1,0 +1,83 @@
+{
+  "version": "v4.5.1",
+  "name": "AdminCounter",
+  "bytecode": "02030e1c403c010000000103d341030341a00002010000000103d3f884f741ce000201000102000fd3757677cdb4ce00450c7ba00017011600a1000516011600b460",
+  "codeHash": "e9b6b4fcfd9e52761e5246620609273d7bc3e0b3d0a3ed3918fe609ca674709b",
+  "fieldsSig": {
+    "names": [
+      "admin",
+      "value"
+    ],
+    "types": [
+      "Address",
+      "U256"
+    ],
+    "isMutable": [
+      false,
+      true
+    ]
+  },
+  "eventsSig": [
+    {
+      "name": "ValueUpdated",
+      "fieldNames": [
+        "oldValue",
+        "newValue",
+        "caller"
+      ],
+      "fieldTypes": [
+        "U256",
+        "U256",
+        "Address"
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "getValue",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getAdmin",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "Address"
+      ]
+    },
+    {
+      "name": "setValue",
+      "paramNames": [
+        "newValue"
+      ],
+      "paramTypes": [
+        "U256"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    }
+  ],
+  "constants": [],
+  "enums": [
+    {
+      "name": "ErrorCodes",
+      "fields": [
+        {
+          "name": "Unauthorized",
+          "value": {
+            "type": "U256",
+            "value": "0"
+          }
+        }
+      ]
+    }
+  ]
+}

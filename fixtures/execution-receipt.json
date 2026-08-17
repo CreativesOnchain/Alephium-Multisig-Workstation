@@ -1,0 +1,24 @@
+{
+  "status": "confirmed",
+  "txId": "46539689beb319bc961d1de0703331fff583aa5431e44d95d08ffc857505a529",
+  "targetContract": "b5d7fe6d6dfa1034ffed8806fd5eda687ee69f5d1d905ffb60527ca583944300",
+  "method": "setValue",
+  "args": [
+    {
+      "name": "newValue",
+      "type": "U256",
+      "value": "42"
+    }
+  ],
+  "signaturesUsed": [
+    {
+      "signerIndex": 0,
+      "publicKey": "02680bac3aa4830c1ee1a9f4cbc4d36350dcb22c04c465d19636ea2e28a9078920"
+    },
+    {
+      "signerIndex": 1,
+      "publicKey": "025a1d2a4602b0ab975a49800892a0a13f7b7fe44762277a6158fea0a455bc021b"
+    }
+  ],
+  "timestamp": 1786987589458
+}

@@ -1,0 +1,38 @@
+{
+  "name": "alephium-multisig-contract-workstation",
+  "version": "0.1.0",
+  "description": "Deterministic transaction engine and signer workstation for Alephium native P2MPKH multisig contract operations",
+  "scripts": {
+    "compile": "cli compile --network testnet",
+    "create-multisig": "tsx scripts/create-multisig.ts",
+    "deploy-fixture": "tsx scripts/deploy-fixture.ts",
+    "build-call": "tsx scripts/build-call.ts",
+    "sign-intent": "tsx scripts/sign-intent.ts",
+    "assemble-submit": "tsx scripts/assemble-submit.ts",
+    "verify-result": "tsx scripts/verify-result.ts",
+    "e2e": "tsx scripts/create-multisig.ts && tsx scripts/deploy-fixture.ts && tsx scripts/build-call.ts --method setValue --args 42 && tsx scripts/sign-intent.ts --signer 0 && tsx scripts/sign-intent.ts --signer 1 && tsx scripts/assemble-submit.ts && tsx scripts/verify-result.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "alephium",
+    "multisig",
+    "p2mpkh",
+    "ralph",
+    "smart-contracts",
+    "transaction-engine"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@alephium/cli": "^3.0.5",
+    "@alephium/web3": "^3.0.5"
+  },
+  "devDependencies": {
+    "@alephium/web3-test": "^3.0.5",
+    "@types/node": "^22.13.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

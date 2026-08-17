@@ -1,0 +1,26 @@
+Contract AdminCounter(
+    admin: Address,
+    mut value: U256
+) {
+    event ValueUpdated(oldValue: U256, newValue: U256, caller: Address)
+
+    enum ErrorCodes {
+        Unauthorized = 0
+    }
+
+    pub fn getValue() -> U256 {
+        return value
+    }
+
+    pub fn getAdmin() -> Address {
+        return admin
+    }
+
+    @using(updateFields = true)
+    pub fn setValue(newValue: U256) -> () {
+        checkCaller!(callerAddress!() == admin, ErrorCodes.Unauthorized)
+        let oldValue = value
+        value = newValue
+        emit ValueUpdated(oldValue, newValue, callerAddress!())
+    }
+}

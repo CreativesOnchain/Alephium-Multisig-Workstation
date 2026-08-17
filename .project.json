@@ -1,0 +1,28 @@
+{
+  "fullNodeVersion": "v4.5.1",
+  "compilerOptionsUsed": {
+    "ignoreUnusedConstantsWarnings": false,
+    "ignoreUnusedVariablesWarnings": false,
+    "ignoreUnusedFieldsWarnings": false,
+    "ignoreUnusedPrivateFunctionsWarnings": false,
+    "ignoreUpdateFieldsCheckWarnings": false,
+    "ignoreCheckExternalCallerWarnings": false,
+    "ignoreUnusedFunctionReturnWarnings": false,
+    "skipAbstractContractCheck": false,
+    "skipTests": false
+  },
+  "infos": {
+    "AdminCounter": {
+      "sourceFile": "AdminCounter.ral",
+      "sourceCodeHash": "fab821c06fcb66a10210bcf4967e240ee07c1a56ef6e831d03c18913ea77c26d",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": "e9b6b4fcfd9e52761e5246620609273d7bc3e0b3d0a3ed3918fe609ca674709b"
+    },
+    "SetValue": {
+      "sourceFile": "SetValueTxScript.ral",
+      "sourceCodeHash": "1fcdaaecff75907cf419933f1dc18d69e6f050ad63fbda3ebd86bef845917563",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    }
+  }
+}

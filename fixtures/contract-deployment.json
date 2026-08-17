@@ -1,0 +1,11 @@
+{
+  "contractName": "AdminCounter",
+  "contractId": "b5d7fe6d6dfa1034ffed8806fd5eda687ee69f5d1d905ffb60527ca583944300",
+  "contractAddress": "26vnw1gfCEpi84W2NoPWSv1n3Q1oQCVFYDPEezbW9Uaj1",
+  "group": 0,
+  "admin": "WyJqz1mEWdVFFyhspnRvvYBi3k5EnfRv3ZqgP2wbB1zscrX9cXQEJxCpy3H8FHTM5247VSsRjHmNWR7Aht8MNdea8wGPdy9AKp3jK3T2EQdxwt2dBZeyfgtVMmWMJjwi1mPeiM",
+  "initialValue": "0",
+  "deploymentTxId": "e09c144ad7b836dab7ab75af54b5736f1d39e08dccfa3bdb3b1e9592e55db88b",
+  "timestamp": 1786987585521,
+  "codeHash": "e9b6b4fcfd9e52761e5246620609273d7bc3e0b3d0a3ed3918fe609ca674709b"
+}
