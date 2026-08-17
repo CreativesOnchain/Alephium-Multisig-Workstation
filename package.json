@@ -4,6 +4,7 @@
   "description": "Deterministic transaction engine and signer workstation for Alephium native P2MPKH multisig contract operations",
   "scripts": {
     "compile": "cli compile --network testnet",
+    "generate-keys": "tsx scripts/generate-keys.ts",
     "create-multisig": "tsx scripts/create-multisig.ts",
     "deploy-fixture": "tsx scripts/deploy-fixture.ts",
     "build-call": "tsx scripts/build-call.ts",
