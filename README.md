@@ -17,6 +17,30 @@ This workstation bridges that exact gap:
 
 ---
 
+## 🧠 How the Architecture Works
+
+```
+ ┌────────────────┐      ┌─────────────────────────┐      ┌─────────────────────────┐
+ │ 1. PROPOSER    │      │ 2. SIGNER WORKSTATIONS  │      │ 3. ASSEMBLER & NODE     │
+ │                │      │                         │      │                         │
+ │ • Fetches live │      │ • Loads intent.json     │      │ • Validates quorum      │
+ │   UTXOs        │─────▶│ • Rebuilds UnsignedTx   │─────▶│ • Orders signatures     │
+ │ • Builds       │      │   from scratch          │      │ • Submits to Testnet    │
+ │   intent.json  │      │ • Signs derived txId    │      │ • Polls confirmation    │
+ └────────────────┘      └─────────────────────────┘      └─────────────────────────┘
+                                                                       │
+                                                                       ▼
+                                                          ┌─────────────────────────┐
+                                                          │ 4. ON-CHAIN STATE       │
+                                                          │                         │
+                                                          │ • AdminCounter checks:  │
+                                                          │   caller == admin ✅    │
+                                                          │ • value: 0 ➔ 42         │
+                                                          └─────────────────────────┘
+```
+
+---
+
 ## 🌐 Canonical Testnet Proof Run
 
 Every step of this workstation was executed and verified live on **Alephium Testnet**:
@@ -26,15 +50,16 @@ Every step of this workstation was executed and verified live on **Alephium Test
 | **Network** | Alephium Testnet (`https://wallet-v20.testnet.alephium.org`) | — |
 | **Multisig Policy** | 2-of-3 Threshold (`Group 0`) | — |
 | **P2MPKH Multisig Address** | `WyYR4VhAn4ZYJJg9KgQHYMyRUVTEg4DWsqCbvh9SFuxsPQUrPn2zLD3KpHQ5UvQCxYg6L1jnWi2v76V6wYM9mecsFfSjv2si7UdQ82xLrY6KDSbGzMUMLDq2YMzkVsiWW6ea2m` | [View Address](https://testnet.alephium.org/addresses/WyYR4VhAn4ZYJJg9KgQHYMyRUVTEg4DWsqCbvh9SFuxsPQUrPn2zLD3KpHQ5UvQCxYg6L1jnWi2v76V6wYM9mecsFfSjv2si7UdQ82xLrY6KDSbGzMUMLDq2YMzkVsiWW6ea2m) |
-| **Deployment Transaction** | `fb7eed06635b756e6caf5ea5067498ee7ebd9d8b3d84d7bbae30a011291c5bd6` | [View Deployment](https://testnet.alephium.org/transactions/fb7eed06635b756e6caf5ea5067498ee7ebd9d8b3d84d7bbae30a011291c5bd6) |
-| **Deployed Contract** | `vY3rTEueuyQJtFfEdf9Qs8Q9xppHJ412Uk6XCMK4doJX` | [View Contract](https://testnet.alephium.org/addresses/vY3rTEueuyQJtFfEdf9Qs8Q9xppHJ412Uk6XCMK4doJX) |
-| **Multisig Contract-Call Tx** | `4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6` | [View Transaction](https://testnet.alephium.org/transactions/4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6) |
-| **Confirmation Block** | `000010f1d22db823c90071fe9526c4abe1abcbfdd154baa4582f3c949791c3b0` | — |
+| **Deployment Transaction** | `3b0c3be914026c311c03966aa345febbbb9cc587fe219795ef9b82f1ca218b46` | [View Deployment](https://testnet.alephium.org/transactions/3b0c3be914026c311c03966aa345febbbb9cc587fe219795ef9b82f1ca218b46) |
+| **Deployed Contract** | `x82HWmpU9mNKrRRLfyw1ijA2SiLsx9DrJJJnQt1xeKm9` | [View Contract](https://testnet.alephium.org/addresses/x82HWmpU9mNKrRRLfyw1ijA2SiLsx9DrJJJnQt1xeKm9) |
+| **Target Contract ID** | `32ff4c9b1e57c15145d8f574ee6562b826e976fc9ebe68a3d46ea379e23c4000` | — |
+| **Multisig Contract-Call Tx** | `517da0fa098f186b52f577fff647e78bc60cbbea92e37d7357fc1a002bc719b8` | [View Transaction](https://testnet.alephium.org/transactions/517da0fa098f186b52f577fff647e78bc60cbbea92e37d7357fc1a002bc719b8) |
+| **Confirmation Block** | `000003c7efd1217752064f3c994ccbc535ce8f5b23ba52c5ab10ccbb2e9f41e0` | — |
 | **On-Chain State Transition** | `AdminCounter.value: 0 ➔ 42` (authorized by multisig admin) | — |
 
 ---
 
-## 🔍 Live On-Chain Verification Suite (`npm run verify-result`)
+## 🔍 Live On-Chain Verification Output (`npm run verify-result`)
 
 Running `npm run verify-result` executes a complete 5-layer audit against the live Alephium Testnet node:
 
@@ -44,14 +69,14 @@ Running `npm run verify-result` executes a complete 5-layer audit against the li
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ━━━ TEST 1: Live On-Chain State Verification ━━━━━━━━━━━━━━
-Querying on-chain state for contract vY3rTEueuyQJtFfEdf9Qs8Q9xppHJ412Uk6XCMK4doJX via https://wallet-v20.testnet.alephium.org...
+Querying on-chain state for contract x82HWmpU9mNKrRRLfyw1ijA2SiLsx9DrJJJnQt1xeKm9 via https://wallet-v20.testnet.alephium.org...
   On-Chain Value : 42
   On-Chain Admin : WyYR4VhAn4ZYJJg9KgQHYMyRUVTEg4DWsqCbvh9SFuxsPQUrPn2zLD3KpHQ5UvQCxYg6L1jnWi2v76V6wYM9mecsFfSjv2si7UdQ82xLrY6KDSbGzMUMLDq2YMzkVsiWW6ea2m
 ✅ Live On-Chain State Verified: Value successfully transitioned to 42 with multisig admin authorization.
 
 ━━━ TEST 2: Genuine Signer Intent Reconstruction ━━━━━━━━━━
 ✅ Independent Reconstruction: Matched proposal byte-for-byte.
-   Reconstructed TxID : 4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6
+   Reconstructed TxID : 517da0fa098f186b52f577fff647e78bc60cbbea92e37d7357fc1a002bc719b8
 
 ━━━ TEST 3: Cryptographic Signature Validation ━━━━━━━━━━━
 ✅ Signer 0 Signature: VALID (Cryptographically verified against PubKey & TxID)
@@ -59,27 +84,27 @@ Querying on-chain state for contract vY3rTEueuyQJtFfEdf9Qs8Q9xppHJ412Uk6XCMK4doJ
 
 ━━━ TEST 4: Tamper-Resistance Boundary Proofs ━━━━━━━━━━━━━
 Original Proposal: AdminCounter.setValue(42)
-Original TxID    : 4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6
+Original TxID    : 517da0fa098f186b52f577fff647e78bc60cbbea92e37d7357fc1a002bc719b8
 
 [Scenario A] Mutating argument to setValue(100)...
-  Tampered TxID : 9e7632b413a3a9f4b08f9fc8ebbcd00281d3958fca692348579f21575103ddb1
+  Tampered TxID : b8b6687bcf7f4d08317b8f8078a21f9585ed6b9aaa1c0e3193f8dbc6642217b5
   Signer 0 on Tampered Tx: REJECTED ✅
   Signer 1 on Tampered Tx: REJECTED ✅
 
 [Scenario B] Mutating gas price by +1 attoALPH...
-  Gas-Tampered TxID: e026d61969451deb495e90bd345e2e37a48105659c8430ee18cc3a36c5383b43
+  Gas-Tampered TxID: b1bc039c79742e0a9e52f72d83c808756a0bf5d6c764819f518bdaf0a0205313
   Signer 0 on Gas-Tampered Tx: REJECTED ✅
 
 ✅ Tamper-Resistance Invariants Proven: Any modification to call arguments, code hash, or gas parameters immediately invalidates all signatures.
 
 ━━━ TEST 5: Execution Receipt Verification ━━━━━━━━━━━━━━━━
   Status          : CONFIRMED
-  Transaction ID  : 4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6
-  Block Hash      : 000010f1d22db823c90071fe9526c4abe1abcbfdd154baa4582f3c949791c3b0
-  Target Contract : 1b6fa33d533325fc3fdf34a88e636008d1e51cafc42b1779751ce1723c7cff00
+  Transaction ID  : 517da0fa098f186b52f577fff647e78bc60cbbea92e37d7357fc1a002bc719b8
+  Block Hash      : 000003c7efd1217752064f3c994ccbc535ce8f5b23ba52c5ab10ccbb2e9f41e0
+  Target Contract : 32ff4c9b1e57c15145d8f574ee6562b826e976fc9ebe68a3d46ea379e23c4000
   Method Executed : setValue([{"name":"newValue","type":"U256","value":"42"}])
   Signatures Used : Signer[0], Signer[1]
-  Explorer Link   : https://testnet.alephium.org/transactions/4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6
+  Explorer Link   : https://testnet.alephium.org/transactions/517da0fa098f186b52f577fff647e78bc60cbbea92e37d7357fc1a002bc719b8
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   🎉 All Canonical Verification & Tamper Checks Passed!
@@ -88,7 +113,7 @@ Original TxID    : 4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e5
 
 ---
 
-## 🛠️ Architecture
+## 🛠️ Architecture & File Structure
 
 ```
 .
@@ -134,61 +159,92 @@ Original TxID    : 4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e5
 
 ---
 
-## 🚀 Quick Start Guide
+## 🚀 How to Use It (Step-by-Step Guide)
 
-### 1. Install Dependencies & Compile Ralph Contracts
+### Step 1: Install & Compile
 ```bash
+# Clone the repository
+git clone https://github.com/CreativesOnchain/Alephium-Multisig-Workstation.git
+cd Alephium-Multisig-Workstation
+
+# Install dependencies and compile Ralph contracts
 npm install
 npm run compile
 ```
 
-### 2. Generate Signer Keys & Derive Multisig Account
+### Step 2: Generate Signer Keys & Derive Multisig Account
 ```bash
-# Generate 3 Group-0 key pairs → saves to fixtures/signer-keys.json (gitignored)
+# 1. Generate 3 Group-0 key pairs → saves to fixtures/signer-keys.json (gitignored)
 npm run generate-keys
 
-# Derive the 2-of-3 P2MPKH multisig address (reads from signer-keys.json)
+# 2. Derive the 2-of-3 P2MPKH multisig address (reads from signer-keys.json)
 npm run create-multisig
 ```
+*Outputs the derived P2MPKH address and individual signer public keys to `fixtures/multisig-config.json`.*
 
-### 3. Fund Accounts via Alephium Testnet Faucet
-Fund both the **Deployer / Signer 0 address** and the **P2MPKH Multisig address** using:
-👉 [https://faucet.testnet.alephium.org](https://faucet.testnet.alephium.org)
+### Step 3: Fund Accounts via Alephium Testnet Faucet
+Before deploying or transacting on Testnet, request free ALPH from:
+👉 **[https://faucet.testnet.alephium.org](https://faucet.testnet.alephium.org)**
 
-### 4. Deploy Fixture Contract on Testnet
+Fund both:
+- **Deployer Address (Signer 0)** — pays the deployment fee for `AdminCounter`.
+- **P2MPKH Multisig Address** — pays transaction fees for contract calls.
+
+### Step 4: Deploy the Fixture Smart Contract
 ```bash
 npm run deploy-fixture
 ```
-*Deploys `AdminCounter` with the multisig account as authorized admin. Outputs `fixtures/contract-deployment.json`.*
+- Deploys `AdminCounter.ral` to Testnet with initial state `value: 0`.
+- Configures the **P2MPKH multisig address as authorized admin**.
+- Polls until confirmed on-chain and writes `fixtures/contract-deployment.json`.
 
-### 5. Propose Contract Call Intent
+### Step 5: Build Contract-Call Proposal Intent
 ```bash
 npm run build-call -- --method setValue --args 42
 ```
-*Queries live UTXOs from testnet and constructs `fixtures/example-intent.json`.*
+- Queries live spendable UTXOs for the multisig address from Testnet.
+- Compiles the `SetValue` Ralph script with parameter `42`.
+- Outputs the portable proposal bundle to `fixtures/example-intent.json`.
 
-### 6. Sign Independently with Two Signers
+### Step 6: Sign Independently with Threshold Signers
 ```bash
+# Signer 0 reviews, independently rebuilds from raw fields, and signs:
 npm run sign-intent -- --signer 0
+
+# Signer 1 reviews, independently rebuilds from raw fields, and signs:
 npm run sign-intent -- --signer 1
 ```
-*Each signer independently reconstructs the transaction from raw intent fields, validates byte-for-byte, and signs.*
+- Each signer verifies that the local from-scratch reconstruction matches byte-for-byte.
+- Generates `fixtures/example-signature-1.json` and `fixtures/example-signature-2.json`.
 
-### 7. Assemble Quorum & Broadcast to Testnet
+### Step 7: Assemble Quorum & Broadcast to Testnet
 ```bash
 npm run assemble-submit
 ```
-*Assembles canonical witness signatures, submits to node, and polls until confirmed on-chain (`scriptExecutionOk: true`).*
+- Validates quorum (2-of-3 threshold).
+- Sorts signatures canonically into the P2MPKH unlock script.
+- Broadcasts transaction to the node, polls until confirmed on-chain (`scriptExecutionOk: true`), and writes `fixtures/execution-receipt.json`.
 
-### 8. Verify Live On-Chain State & Tamper Invariants
+### Step 8: Verify On-Chain State & Tamper Invariants
 ```bash
 npm run verify-result
 ```
-*Queries the live contract state from the testnet node, confirming `value: 42`, and verifies tamper-resistance boundary conditions.*
+- Queries the live contract on Alephium Testnet to confirm `value` has changed to `42`.
+- Runs automated tamper-resistance tests verifying signature invalidation upon parameter alteration.
 
 ---
 
-## 🧪 Automated Tests
+### ⚡ One-Command Full Flow (`npm run e2e`)
+
+Once your accounts are funded on Testnet, you can run the entire workflow (Steps 4 through 8) in a single command:
+
+```bash
+npm run e2e
+```
+
+---
+
+## 🧪 Automated Unit & Integration Tests
 
 Run the complete Vitest test suite locally (zero network required):
 

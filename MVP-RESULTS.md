@@ -31,14 +31,14 @@ All core success criteria have been verified on-chain and through automated cryp
 | **Signer 0 Public Key** | `02742aa6452badc29d21aecd8e4665ebc58e1a42389bbb0fd822e076b2b5465476` | — |
 | **Signer 1 Public Key** | `03fc595c4bdbbd63f7fafdd82b3d4c91ed72dc2a75af2c175385ace0d8609aa5ff` | — |
 | **Signer 2 Public Key** | `0306b8210eab64eaab31f31f375ddaacdcb53730b77c3e65db37ee6616b442edc7` | — |
-| **Deployment Transaction ID** | `fb7eed06635b756e6caf5ea5067498ee7ebd9d8b3d84d7bbae30a011291c5bd6` | [View Tx](https://testnet.alephium.org/transactions/fb7eed06635b756e6caf5ea5067498ee7ebd9d8b3d84d7bbae30a011291c5bd6) |
-| **Target Contract ID** | `1b6fa33d533325fc3fdf34a88e636008d1e51cafc42b1779751ce1723c7cff00` | — |
-| **Target Contract Address** | `vY3rTEueuyQJtFfEdf9Qs8Q9xppHJ412Uk6XCMK4doJX` | [View Contract](https://testnet.alephium.org/addresses/vY3rTEueuyQJtFfEdf9Qs8Q9xppHJ412Uk6XCMK4doJX) |
+| **Deployment Transaction ID** | `3b0c3be914026c311c03966aa345febbbb9cc587fe219795ef9b82f1ca218b46` | [View Deployment](https://testnet.alephium.org/transactions/3b0c3be914026c311c03966aa345febbbb9cc587fe219795ef9b82f1ca218b46) |
+| **Target Contract ID** | `32ff4c9b1e57c15145d8f574ee6562b826e976fc9ebe68a3d46ea379e23c4000` | — |
+| **Target Contract Address** | `x82HWmpU9mNKrRRLfyw1ijA2SiLsx9DrJJJnQt1xeKm9` | [View Contract](https://testnet.alephium.org/addresses/x82HWmpU9mNKrRRLfyw1ijA2SiLsx9DrJJJnQt1xeKm9) |
 | **Target Method** | `AdminCounter.setValue(newValue: U256)` | — |
 | **Call Argument** | `newValue = 42` | — |
 | **TxScript Code Hash** | `7f4ab0b1f309840fc9faca0a4563bb8e6dab3580add38b5347634d15dbfd13a9` | — |
-| **Contract-Call Transaction ID** | `4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6` | [View Tx](https://testnet.alephium.org/transactions/4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6) |
-| **Confirmation Block Hash** | `000010f1d22db823c90071fe9526c4abe1abcbfdd154baa4582f3c949791c3b0` | — |
+| **Contract-Call Transaction ID** | `517da0fa098f186b52f577fff647e78bc60cbbea92e37d7357fc1a002bc719b8` | [View Tx](https://testnet.alephium.org/transactions/517da0fa098f186b52f577fff647e78bc60cbbea92e37d7357fc1a002bc719b8) |
+| **Confirmation Block Hash** | `000003c7efd1217752064f3c994ccbc535ce8f5b23ba52c5ab10ccbb2e9f41e0` | — |
 | **On-Chain State Before** | `value = 0` | — |
 | **On-Chain State After** | `value = 42` | — |
 
@@ -53,12 +53,12 @@ During the signing workflow, Signer 0 and Signer 1 operated independently:
    - Built fresh `P2MPKH` lockup script and canonical `KeyWithIndex[]` unlock script for Signers `[0, 1]`.
    - Reconstructed the `UnsignedTx` binary payload from raw parameters and computed the Blake2b-256 hash.
 3. **Byte-for-Byte Comparison**:
-   - Reconstructed `txId`: `4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6`
-   - Proposed `txId`: `4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6`
+   - Reconstructed `txId`: `517da0fa098f186b52f577fff647e78bc60cbbea92e37d7357fc1a002bc719b8`
+   - Proposed `txId`: `517da0fa098f186b52f577fff647e78bc60cbbea92e37d7357fc1a002bc719b8`
    - **Verification**: Exact match (100% fidelity).
 4. **Generated Cryptographic Signatures**:
-   - **Signer 0**: `3a0a935739f8af1e9175ee0523fc31b95a79c5c7c78ac954622ca20fa9295c6732f44d02efc39f14084888a0ddb93c8ed01b0d6e863108a7b37a93909925b645`
-   - **Signer 1**: `b8f1c7464dd740f4d297c9ae5ae06484f5582428d4a3ff600470db62273f0a19559dd54957088d20f64c2c0a624e16e263447841db93b8dec2e9712a4b80ffe6`
+   - **Signer 0**: `6e0998f75bf3ec7734c772132862ec4c1b51ecd72798bce6313078ef1777de4e63c0d34636e06f230883a2b67467525da69c2ca43534cd410c8066f5db1f8535`
+   - **Signer 1**: `21fae6ec23101db3223484478eabd71d5d4de1e8f411d1d45a6e9a18905bae4b2b42287e464c90b7b3fa17270fe7e78ae9fd0013478f4ca736f7a05933c5bc13`
 
 ---
 
@@ -68,14 +68,14 @@ To prove cryptographic non-repudiation, the verification suite executes automate
 
 ```
 [Scenario A: Argument Mutation]
-Original: setValue(42)  → TxID: 4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6
-Mutated:  setValue(100) → TxID: 9e7632b413a3a9f4b08f9fc8ebbcd00281d3958fca692348579f21575103ddb1
+Original: setValue(42)  → TxID: 517da0fa098f186b52f577fff647e78bc60cbbea92e37d7357fc1a002bc719b8
+Mutated:  setValue(100) → TxID: b8b6687bcf7f4d08317b8f8078a21f9585ed6b9aaa1c0e3193f8dbc6642217b5
 Signer 0 Signature on Mutated Tx: REJECTED ✅
 Signer 1 Signature on Mutated Tx: REJECTED ✅
 
 [Scenario B: Gas Fee Mutation]
-Original: 1,000,000,000,000 attoALPH → TxID: 4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6
-Mutated:  1,000,000,000,001 attoALPH → TxID: e026d61969451deb495e90bd345e2e37a48105659c8430ee18cc3a36c5383b43
+Original: 1,000,000,000,000 attoALPH → TxID: 517da0fa098f186b52f577fff647e78bc60cbbea92e37d7357fc1a002bc719b8
+Mutated:  1,000,000,000,001 attoALPH → TxID: b1bc039c79742e0a9e52f72d83c808756a0bf5d6c764819f518bdaf0a0205313
 Signer 0 Signature on Mutated Tx: REJECTED ✅
 ```
 

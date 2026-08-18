@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "timestamp": 1787066563506,
+  "timestamp": 1787068575214,
   "networkId": "testnet",
   "nodeUrl": "https://wallet-v20.testnet.alephium.org",
   "multisig": {
@@ -15,8 +15,8 @@
     ]
   },
   "target": {
-    "contractId": "1b6fa33d533325fc3fdf34a88e636008d1e51cafc42b1779751ce1723c7cff00",
-    "contractAddress": "vY3rTEueuyQJtFfEdf9Qs8Q9xppHJ412Uk6XCMK4doJX",
+    "contractId": "32ff4c9b1e57c15145d8f574ee6562b826e976fc9ebe68a3d46ea379e23c4000",
+    "contractAddress": "x82HWmpU9mNKrRRLfyw1ijA2SiLsx9DrJJJnQt1xeKm9",
     "contractGroup": 0,
     "method": "setValue",
     "args": [
@@ -28,8 +28,8 @@
     ]
   },
   "script": {
-    "bytecodeHex": "01010300000005132a0d0c1440201b6fa33d533325fc3fdf34a88e636008d1e51cafc42b1779751ce1723c7cff000102",
-    "codeHash": "7f4ab0b1f309840fc9faca0a4563bb8e6dab3580add38b5347634d15dbfd13a9"
+    "bytecodeHex": "01010300000005132a0d0c14402032ff4c9b1e57c15145d8f574ee6562b826e976fc9ebe68a3d46ea379e23c40000102",
+    "codeHash": "6f0863f81559e3635a2b624622a1bd5ba9b6d62f4eb4b97f67066fe75eee7315"
   },
   "execution": {
     "gasAmount": 200000,
@@ -37,20 +37,20 @@
   },
   "inputs": [
     {
-      "txId": "238b73a19ab0991075cf268f246517fbe1590f590a81ae52fa3588fb07ca7017",
+      "txId": "bb9f98c530572dcc270eda139247c38f5e9e398144ccf4d9dc6c3d44fd88fbc0",
       "outputIndex": 0,
-      "amount": "1000000000000000000",
+      "amount": "800000000000000000",
       "hint": 717732595,
-      "key": "238b73a19ab0991075cf268f246517fbe1590f590a81ae52fa3588fb07ca7017",
+      "key": "bb9f98c530572dcc270eda139247c38f5e9e398144ccf4d9dc6c3d44fd88fbc0",
       "lockType": "P2MPKH"
     }
   ],
   "outputs": [
     {
       "address": "WyYR4VhAn4ZYJJg9KgQHYMyRUVTEg4DWsqCbvh9SFuxsPQUrPn2zLD3KpHQ5UvQCxYg6L1jnWi2v76V6wYM9mecsFfSjv2si7UdQ82xLrY6KDSbGzMUMLDq2YMzkVsiWW6ea2m",
-      "amount": "800000000000000000"
+      "amount": "600000000000000000"
     }
   ],
-  "txId": "4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6",
-  "unsignedTxHex": "00010101010300000005132a0d0c1440201b6fa33d533325fc3fdf34a88e636008d1e51cafc42b1779751ce1723c7cff00010280030d40c1e8d4a51000012ac7baf3238b73a19ab0991075cf268f246517fbe1590f590a81ae52fa3588fb07ca7017010202742aa6452badc29d21aecd8e4665ebc58e1a42389bbb0fd822e076b2b54654760003fc595c4bdbbd63f7fafdd82b3d4c91ed72dc2a75af2c175385ace0d8609aa5ff0101c40b1a2bc2ec50000001030fdb324a3c0abe98112a6a7751d7217260c39ba08b7b4631f7dac123e7ecb57de50cef96a2170eea61aabdd4994387c1563c6ea15e5653a46c940cd0401ca9993f40f0d75e3e9c71d1d647f52321fcd771ff15644edb24cd617fb12aecf90f100200000000000000000000"
+  "txId": "517da0fa098f186b52f577fff647e78bc60cbbea92e37d7357fc1a002bc719b8",
+  "unsignedTxHex": "00010101010300000005132a0d0c14402032ff4c9b1e57c15145d8f574ee6562b826e976fc9ebe68a3d46ea379e23c4000010280030d40c1e8d4a51000012ac7baf3bb9f98c530572dcc270eda139247c38f5e9e398144ccf4d9dc6c3d44fd88fbc0010202742aa6452badc29d21aecd8e4665ebc58e1a42389bbb0fd822e076b2b54654760003fc595c4bdbbd63f7fafdd82b3d4c91ed72dc2a75af2c175385ace0d8609aa5ff0101c40853a0d2313c000001030fdb324a3c0abe98112a6a7751d7217260c39ba08b7b4631f7dac123e7ecb57de50cef96a2170eea61aabdd4994387c1563c6ea15e5653a46c940cd0401ca9993f40f0d75e3e9c71d1d647f52321fcd771ff15644edb24cd617fb12aecf90f100200000000000000000000"
 }

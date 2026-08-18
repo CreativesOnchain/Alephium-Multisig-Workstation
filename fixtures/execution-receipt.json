@@ -1,8 +1,8 @@
 {
   "status": "confirmed",
-  "txId": "4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6",
-  "blockHash": "000010f1d22db823c90071fe9526c4abe1abcbfdd154baa4582f3c949791c3b0",
-  "targetContract": "1b6fa33d533325fc3fdf34a88e636008d1e51cafc42b1779751ce1723c7cff00",
+  "txId": "517da0fa098f186b52f577fff647e78bc60cbbea92e37d7357fc1a002bc719b8",
+  "blockHash": "000003c7efd1217752064f3c994ccbc535ce8f5b23ba52c5ab10ccbb2e9f41e0",
+  "targetContract": "32ff4c9b1e57c15145d8f574ee6562b826e976fc9ebe68a3d46ea379e23c4000",
   "method": "setValue",
   "args": [
     {
@@ -21,5 +21,5 @@
       "publicKey": "03fc595c4bdbbd63f7fafdd82b3d4c91ed72dc2a75af2c175385ace0d8609aa5ff"
     }
   ],
-  "timestamp": 1787066587929
+  "timestamp": 1787068589036
 }
