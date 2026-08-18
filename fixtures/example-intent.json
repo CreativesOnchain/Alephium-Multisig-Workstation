@@ -1,22 +1,22 @@
 {
   "version": "1.0.0",
-  "timestamp": 1786987586897,
+  "timestamp": 1787066563506,
   "networkId": "testnet",
   "nodeUrl": "https://wallet-v20.testnet.alephium.org",
   "multisig": {
-    "address": "WyJqz1mEWdVFFyhspnRvvYBi3k5EnfRv3ZqgP2wbB1zscrX9cXQEJxCpy3H8FHTM5247VSsRjHmNWR7Aht8MNdea8wGPdy9AKp3jK3T2EQdxwt2dBZeyfgtVMmWMJjwi1mPeiM",
+    "address": "WyYR4VhAn4ZYJJg9KgQHYMyRUVTEg4DWsqCbvh9SFuxsPQUrPn2zLD3KpHQ5UvQCxYg6L1jnWi2v76V6wYM9mecsFfSjv2si7UdQ82xLrY6KDSbGzMUMLDq2YMzkVsiWW6ea2m",
     "group": 0,
     "threshold": 2,
     "totalSigners": 3,
     "publicKeys": [
-      "02680bac3aa4830c1ee1a9f4cbc4d36350dcb22c04c465d19636ea2e28a9078920",
-      "025a1d2a4602b0ab975a49800892a0a13f7b7fe44762277a6158fea0a455bc021b",
-      "02f166221a2e1dfa14c878257731e04050d876fd29eff187bdea4fa88371f9c6d4"
+      "02742aa6452badc29d21aecd8e4665ebc58e1a42389bbb0fd822e076b2b5465476",
+      "03fc595c4bdbbd63f7fafdd82b3d4c91ed72dc2a75af2c175385ace0d8609aa5ff",
+      "0306b8210eab64eaab31f31f375ddaacdcb53730b77c3e65db37ee6616b442edc7"
     ]
   },
   "target": {
-    "contractId": "b5d7fe6d6dfa1034ffed8806fd5eda687ee69f5d1d905ffb60527ca583944300",
-    "contractAddress": "26vnw1gfCEpi84W2NoPWSv1n3Q1oQCVFYDPEezbW9Uaj1",
+    "contractId": "1b6fa33d533325fc3fdf34a88e636008d1e51cafc42b1779751ce1723c7cff00",
+    "contractAddress": "vY3rTEueuyQJtFfEdf9Qs8Q9xppHJ412Uk6XCMK4doJX",
     "contractGroup": 0,
     "method": "setValue",
     "args": [
@@ -28,8 +28,8 @@
     ]
   },
   "script": {
-    "bytecodeHex": "01010300000005132a0d0c144020b5d7fe6d6dfa1034ffed8806fd5eda687ee69f5d1d905ffb60527ca5839443000102",
-    "codeHash": "c4f6c762ffacedf2ffec57524f83c25005cc6be6a68e39b0181924ce117c4b1a"
+    "bytecodeHex": "01010300000005132a0d0c1440201b6fa33d533325fc3fdf34a88e636008d1e51cafc42b1779751ce1723c7cff000102",
+    "codeHash": "7f4ab0b1f309840fc9faca0a4563bb8e6dab3580add38b5347634d15dbfd13a9"
   },
   "execution": {
     "gasAmount": 200000,
@@ -37,18 +37,20 @@
   },
   "inputs": [
     {
-      "txId": "1b3a1d5933224a106ea42c6003465c5345f8219b5f51612cfa02fa682fe558e2",
+      "txId": "238b73a19ab0991075cf268f246517fbe1590f590a81ae52fa3588fb07ca7017",
       "outputIndex": 0,
       "amount": "1000000000000000000",
+      "hint": 717732595,
+      "key": "238b73a19ab0991075cf268f246517fbe1590f590a81ae52fa3588fb07ca7017",
       "lockType": "P2MPKH"
     }
   ],
   "outputs": [
     {
-      "address": "WyJqz1mEWdVFFyhspnRvvYBi3k5EnfRv3ZqgP2wbB1zscrX9cXQEJxCpy3H8FHTM5247VSsRjHmNWR7Aht8MNdea8wGPdy9AKp3jK3T2EQdxwt2dBZeyfgtVMmWMJjwi1mPeiM",
+      "address": "WyYR4VhAn4ZYJJg9KgQHYMyRUVTEg4DWsqCbvh9SFuxsPQUrPn2zLD3KpHQ5UvQCxYg6L1jnWi2v76V6wYM9mecsFfSjv2si7UdQ82xLrY6KDSbGzMUMLDq2YMzkVsiWW6ea2m",
       "amount": "800000000000000000"
     }
   ],
-  "txId": "46539689beb319bc961d1de0703331fff583aa5431e44d95d08ffc857505a529",
-  "unsignedTxHex": "00010101010300000005132a0d0c144020b5d7fe6d6dfa1034ffed8806fd5eda687ee69f5d1d905ffb60527ca583944300010280030d40c1e8d4a5100001000000001b3a1d5933224a106ea42c6003465c5345f8219b5f51612cfa02fa682fe558e2010202680bac3aa4830c1ee1a9f4cbc4d36350dcb22c04c465d19636ea2e28a907892000025a1d2a4602b0ab975a49800892a0a13f7b7fe44762277a6158fea0a455bc021b0101c40b1a2bc2ec500000010306ee55d0d005e6ec4ee90a1ac6c54d4be20b5b5621de37e74ba213de979e17bdf7ca53757bea94be4068f2e85559ed5db162368013b20f67aa8492086ce30b2c9a8f350a6b30a281cb9203c513cb1513a5446329e06b8413c6c8bc8e564080e10200000000000000000000"
+  "txId": "4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6",
+  "unsignedTxHex": "00010101010300000005132a0d0c1440201b6fa33d533325fc3fdf34a88e636008d1e51cafc42b1779751ce1723c7cff00010280030d40c1e8d4a51000012ac7baf3238b73a19ab0991075cf268f246517fbe1590f590a81ae52fa3588fb07ca7017010202742aa6452badc29d21aecd8e4665ebc58e1a42389bbb0fd822e076b2b54654760003fc595c4bdbbd63f7fafdd82b3d4c91ed72dc2a75af2c175385ace0d8609aa5ff0101c40b1a2bc2ec50000001030fdb324a3c0abe98112a6a7751d7217260c39ba08b7b4631f7dac123e7ecb57de50cef96a2170eea61aabdd4994387c1563c6ea15e5653a46c940cd0401ca9993f40f0d75e3e9c71d1d647f52321fcd771ff15644edb24cd617fb12aecf90f100200000000000000000000"
 }

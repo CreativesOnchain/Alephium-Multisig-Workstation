@@ -1,7 +1,8 @@
 {
   "status": "confirmed",
-  "txId": "46539689beb319bc961d1de0703331fff583aa5431e44d95d08ffc857505a529",
-  "targetContract": "b5d7fe6d6dfa1034ffed8806fd5eda687ee69f5d1d905ffb60527ca583944300",
+  "txId": "4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6",
+  "blockHash": "000010f1d22db823c90071fe9526c4abe1abcbfdd154baa4582f3c949791c3b0",
+  "targetContract": "1b6fa33d533325fc3fdf34a88e636008d1e51cafc42b1779751ce1723c7cff00",
   "method": "setValue",
   "args": [
     {
@@ -13,12 +14,12 @@
   "signaturesUsed": [
     {
       "signerIndex": 0,
-      "publicKey": "02680bac3aa4830c1ee1a9f4cbc4d36350dcb22c04c465d19636ea2e28a9078920"
+      "publicKey": "02742aa6452badc29d21aecd8e4665ebc58e1a42389bbb0fd822e076b2b5465476"
     },
     {
       "signerIndex": 1,
-      "publicKey": "025a1d2a4602b0ab975a49800892a0a13f7b7fe44762277a6158fea0a455bc021b"
+      "publicKey": "03fc595c4bdbbd63f7fafdd82b3d4c91ed72dc2a75af2c175385ace0d8609aa5ff"
     }
   ],
-  "timestamp": 1786987589458
+  "timestamp": 1787066587929
 }

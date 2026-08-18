@@ -151,6 +151,8 @@ export function buildUnsignedMultisigContractTx(
       txId: utxo.txId,
       outputIndex: utxo.outputIndex,
       amount: utxo.amount,
+      hint,
+      key: utxo.key,
       lockType: 'P2MPKH'
     })
   }
@@ -244,6 +246,7 @@ export function reconstructAndVerifyIntent(
   reconstructedHex: string
   diff?: string
 } {
+  // 1. Verify and reconstruct stateful contract call script from typed args
   const newValueArg = intent.target.args.find((a) => a.name === 'newValue' || a.name === 'value')
   if (!newValueArg) {
     return {
@@ -254,7 +257,7 @@ export function reconstructAndVerifyIntent(
     }
   }
 
-  const { bytecodeHex } = buildAdminCounterSetValueBytecode(
+  const { bytecodeHex, codeHash } = buildAdminCounterSetValueBytecode(
     intent.target.contractId,
     BigInt(newValueArg.value.toString())
   )
@@ -268,18 +271,131 @@ export function reconstructAndVerifyIntent(
     }
   }
 
+  if (codeHash !== intent.script.codeHash) {
+    return {
+      isValid: false,
+      reconstructedTxId: '',
+      reconstructedHex: '',
+      diff: `Code hash mismatch: reconstructed ${codeHash} vs intent ${intent.script.codeHash}`
+    }
+  }
+
   const scriptObj = codec.script.scriptCodec.decode(hexToBinUnsafe(bytecodeHex))
+
+  // 2. Reconstruct P2MPKH Lockup Script from multisig policy
   const multisigLockup = buildP2MPKHLockupScript(
     intent.multisig.publicKeys,
     intent.multisig.threshold
   )
 
+  // 3. Extract signer unlock ordering from input 0
+  const decodedTx = codec.unsignedTxCodec.decode(hexToBinUnsafe(intent.unsignedTxHex))
+  const firstInput = decodedTx.inputs[0]
+  if (!firstInput || firstInput.unlockScript.kind !== 'P2MPKH') {
+    return {
+      isValid: false,
+      reconstructedTxId: '',
+      reconstructedHex: '',
+      diff: 'First input does not contain a valid P2MPKH unlock script'
+    }
+  }
+
+  const rawKeyWithIndices = firstInput.unlockScript.value as { publicKey: Uint8Array; index: number }[]
+  if (rawKeyWithIndices.length < intent.multisig.threshold) {
+    return {
+      isValid: false,
+      reconstructedTxId: '',
+      reconstructedHex: '',
+      diff: `Unlock script has ${rawKeyWithIndices.length} signers, threshold requires ${intent.multisig.threshold}`
+    }
+  }
+
+  // Validate each signer against declared multisig public keys
+  for (const signer of rawKeyWithIndices) {
+    const expectedPub = intent.multisig.publicKeys[signer.index]
+    const actualPub = binToHex(signer.publicKey)
+    if (expectedPub !== actualPub) {
+      return {
+        isValid: false,
+        reconstructedTxId: '',
+        reconstructedHex: '',
+        diff: `Unlock signer index ${signer.index} public key mismatch: expected ${expectedPub}, got ${actualPub}`
+      }
+    }
+  }
+
+  // 4. Reconstruct inputs from trusted intent parameters
+  let totalInputAmount = 0n
+  const reconstructedInputs: any[] = []
+
+  for (let i = 0; i < intent.inputs.length; i++) {
+    const inp = intent.inputs[i]
+    totalInputAmount += BigInt(inp.amount)
+
+    const keyBytes = inp.key ? hexToBinUnsafe(inp.key) : hexToBinUnsafe(inp.txId)
+    const hint = inp.hint ?? intent.multisig.group
+
+    const unlockScript =
+      i === 0
+        ? {
+            kind: 'P2MPKH' as const,
+            value: rawKeyWithIndices
+          }
+        : {
+            kind: 'SameAsPrevious' as const,
+            value: 'SameAsPrevious' as const
+          }
+
+    reconstructedInputs.push({
+      hint,
+      key: keyBytes,
+      unlockScript
+    })
+  }
+
+  // 5. Reconstruct gas, fee, and outputs
+  const gasAmount = intent.execution.gasAmount
+  const gasPrice = BigInt(intent.execution.gasPrice)
+  const gasFee = BigInt(gasAmount) * gasPrice
+
+  if (totalInputAmount <= gasFee) {
+    return {
+      isValid: false,
+      reconstructedTxId: '',
+      reconstructedHex: '',
+      diff: `Insufficient input funds: ${totalInputAmount} <= gas fee ${gasFee}`
+    }
+  }
+
+  const changeAmount = totalInputAmount - gasFee
+  const fixedOutputs = [
+    {
+      amount: changeAmount,
+      lockTime: 0n,
+      tokens: [],
+      additionalData: new Uint8Array([]),
+      lockupScript: multisigLockup
+    }
+  ]
+
   const networkIdNum =
     intent.networkId === 'mainnet' ? 0 : intent.networkId === 'testnet' ? 1 : 2
 
-  // Reconstruct inputs from unsignedTxHex or intent.inputs
-  const decodedTx = codec.unsignedTxCodec.decode(hexToBinUnsafe(intent.unsignedTxHex))
-  const reconstructedEncoded = codec.unsignedTxCodec.encode(decodedTx)
+  // 6. Build fresh UnsignedTx from independently reconstructed components
+  const freshUnsignedTx = {
+    version: 0,
+    networkId: networkIdNum,
+    statefulScript: {
+      kind: 'Some' as const,
+      value: scriptObj
+    },
+    gasAmount,
+    gasPrice,
+    inputs: reconstructedInputs,
+    fixedOutputs
+  }
+
+  const reconstructedEncoded = codec.unsignedTxCodec.encode(freshUnsignedTx)
   const reconstructedHex = binToHex(reconstructedEncoded)
   const reconstructedTxId = binToHex(blake2b(reconstructedEncoded, { dkLen: 32 }))
 
@@ -291,7 +407,7 @@ export function reconstructAndVerifyIntent(
       isValid: false,
       reconstructedTxId,
       reconstructedHex,
-      diff: `Byte or hash mismatch: txId ${reconstructedTxId} vs ${intent.txId}`
+      diff: `Byte or hash mismatch: reconstructed txId ${reconstructedTxId} vs proposal txId ${intent.txId}`
     }
   }
 

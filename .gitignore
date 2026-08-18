@@ -16,6 +16,11 @@ fixtures/signer-keys.json
 # Project brief (private)
 Alephium 1st.txt
 
+# Demo recording
+demo.cast
+demo.gif
+demo.mp4
+
 # OS artifacts
 .DS_Store
 Thumbs.db
@@ -23,3 +28,6 @@ Thumbs.db
 # Editor
 .vscode/
 .idea/
+
+
+Alephium.txt

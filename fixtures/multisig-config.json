@@ -2,22 +2,22 @@
   "threshold": 2,
   "totalSigners": 3,
   "group": 0,
-  "address": "WyJqz1mEWdVFFyhspnRvvYBi3k5EnfRv3ZqgP2wbB1zscrX9cXQEJxCpy3H8FHTM5247VSsRjHmNWR7Aht8MNdea8wGPdy9AKp3jK3T2EQdxwt2dBZeyfgtVMmWMJjwi1mPeiM",
+  "address": "WyYR4VhAn4ZYJJg9KgQHYMyRUVTEg4DWsqCbvh9SFuxsPQUrPn2zLD3KpHQ5UvQCxYg6L1jnWi2v76V6wYM9mecsFfSjv2si7UdQ82xLrY6KDSbGzMUMLDq2YMzkVsiWW6ea2m",
   "signers": [
     {
       "index": 0,
-      "publicKey": "02680bac3aa4830c1ee1a9f4cbc4d36350dcb22c04c465d19636ea2e28a9078920",
-      "address": ""
+      "publicKey": "02742aa6452badc29d21aecd8e4665ebc58e1a42389bbb0fd822e076b2b5465476",
+      "address": "124tyVFGH2arcczWqN8E2CFZLT1zkjuKY9GD57XDwXCyr"
     },
     {
       "index": 1,
-      "publicKey": "025a1d2a4602b0ab975a49800892a0a13f7b7fe44762277a6158fea0a455bc021b",
-      "address": ""
+      "publicKey": "03fc595c4bdbbd63f7fafdd82b3d4c91ed72dc2a75af2c175385ace0d8609aa5ff",
+      "address": "1GR7obVPrdMYBcsXHmjhcdJGPZrAyEorzD5y6Ye8qcJor"
     },
     {
       "index": 2,
-      "publicKey": "02f166221a2e1dfa14c878257731e04050d876fd29eff187bdea4fa88371f9c6d4",
-      "address": ""
+      "publicKey": "0306b8210eab64eaab31f31f375ddaacdcb53730b77c3e65db37ee6616b442edc7",
+      "address": "15Fv7u3dRvWzxb5JFHdUfDb5TWMWfeTjN9xPHEsH2onx7"
     }
   ]
 }

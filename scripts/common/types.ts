@@ -18,6 +18,8 @@ export interface UTXOInput {
   amount: string
   tokens?: { id: string; amount: string }[]
   lockType: 'P2MPKH'
+  hint?: number
+  key?: string
 }
 
 export interface IntentCallParameter {

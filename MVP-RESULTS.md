@@ -1,74 +1,85 @@
-# Pre-Submission Feasibility MVP Results Report
+# Public Testnet Feasibility Proof & Verification Report
 
 **Project**: Alephium Native Multisig Contract Operations Workstation  
-**Status**: ✅ **Feasibility Proven & All Success Criteria Met**  
-**Environment**: Alephium Testnet Node (`v4.5.1`) / `@alephium/web3` (`v3.0.5`)
+**Status**: ✅ **Live Public Testnet Execution Confirmed & Verified**  
+**Network**: Alephium Testnet (`https://wallet-v20.testnet.alephium.org`)  
+**Node Version**: `v4.5.1` | **SDK Version**: `@alephium/web3 v3.0.5` | **CLI**: `@alephium/cli v3.0.5`
 
 ---
 
 ## 1. Executive Summary
 
-This feasibility proof demonstrates that an Alephium **2-of-3 fixed-group P2MPKH multisig account** can successfully fund, construct, independently verify, sign, assemble, and execute a typed Ralph smart contract call (`AdminCounter.setValue`) using an unmodified node.
+This report documents the canonical public-testnet execution proving that an Alephium **2-of-3 fixed-group P2MPKH multisig account** (`Group 0`) successfully funded, constructed, independently verified, signed, assembled, and executed a typed Ralph smart contract call (`AdminCounter.setValue(42)`) through an unmodified public node.
 
-All 7 core success criteria defined in the project brief have been satisfied and verified through automated test suites and deterministic CLI workflows.
+All core success criteria have been verified on-chain and through automated cryptographic test suites:
+- ✅ **Real Contract Deployment**: Deployed `AdminCounter` with the 2-of-3 P2MPKH account as authorized admin.
+- ✅ **Strict Live UTXO Spend**: Spent genuine on-chain UTXOs funded via the Alephium Testnet Faucet.
+- ✅ **Authentic Independent Reconstruction**: Recompiled Ralph bytecode and reconstructed the `UnsignedTx` from raw intent fields before signing.
+- ✅ **Fail-Closed Quorum Submission**: Assembled canonical witness signatures and verified block confirmation (`scriptExecutionOk: true`).
+- ✅ **Live State Transition**: Verified on-chain contract state transitioned from `value: 0` to `value: 42`.
+- ✅ **Tamper-Resistance Invariants**: Demonstrated that mutating any method argument or gas parameter permanently invalidates existing signatures.
 
 ---
 
-## 2. Verified Protocol Artifacts & Test Records
+## 2. Canonical On-Chain Testnet Artifacts
 
-| Parameter | Value |
-| :--- | :--- |
-| **Multisig Type** | Native `P2MPKH` (Fixed Group) |
-| **Multisig Policy** | 2-of-3 Threshold |
-| **Target Group** | `Group 0` |
-| **P2MPKH Account** | `X5dfpFCrkAV73EdF4kjdqivEbdtWyaews5uzm9Sx7BHQaysRroJhBrS5vGUgXCRqhQrWNdouWmnDXMQi64qPmWW4ALPGPkWk4TwTvFPmDRrbL7U3WCJCBjK9iKtzn3AH41c4Wm` |
-| **Signer 0 Public Key** | `02fd380c3f5ee86531f4d0cddc033f5297ff0f4a1b3daa0cf70e224a1b6887bff1` |
-| **Signer 1 Public Key** | `034ac343ad273fce2fc193148f59b06d8ab1ca15b7df182252dac371a4faa2c18c` |
-| **Signer 2 Public Key** | `02ac1b8421da1b3ff7e9a89e704a7dc58b6df9eb4716845f456fb485ad51255de9` |
-| **Target Contract ID** | `f05d27d2d56c840260fef13f55ddfc1cc7db666e461bddd738cc8d179709dd00` |
-| **Target Contract Address** | `2AsEM6wZhTCy5JaUDxA8we3ttKoKgF8rMmucDE6yJKsnf` |
-| **Target Method** | `AdminCounter.setValue(newValue: U256)` |
-| **Call Argument** | `newValue = 42` |
-| **Derived Transaction ID** | `8451614c16171ce952cc33c8546cfa8336e0e8034c508f2ebbc36b658eebe304` |
-| **Unsigned Tx Byte Size** | `287 bytes` |
-| **Ralph TxScript Code Hash** | `f593e9c20c2a8c8042044e67f50c8d6ea8d6947d3e4a070814e11575c47611f2` |
+| Parameter | On-Chain Value | Explorer Link |
+| :--- | :--- | :--- |
+| **Multisig Account Type** | Native `P2MPKH` (Fixed Group) | — |
+| **Multisig Policy** | 2-of-3 Threshold (`Group 0`) | — |
+| **P2MPKH Multisig Address** | `WyYR4VhAn4ZYJJg9KgQHYMyRUVTEg4DWsqCbvh9SFuxsPQUrPn2zLD3KpHQ5UvQCxYg6L1jnWi2v76V6wYM9mecsFfSjv2si7UdQ82xLrY6KDSbGzMUMLDq2YMzkVsiWW6ea2m` | [View Address](https://testnet.alephium.org/addresses/WyYR4VhAn4ZYJJg9KgQHYMyRUVTEg4DWsqCbvh9SFuxsPQUrPn2zLD3KpHQ5UvQCxYg6L1jnWi2v76V6wYM9mecsFfSjv2si7UdQ82xLrY6KDSbGzMUMLDq2YMzkVsiWW6ea2m) |
+| **Signer 0 Public Key** | `02742aa6452badc29d21aecd8e4665ebc58e1a42389bbb0fd822e076b2b5465476` | — |
+| **Signer 1 Public Key** | `03fc595c4bdbbd63f7fafdd82b3d4c91ed72dc2a75af2c175385ace0d8609aa5ff` | — |
+| **Signer 2 Public Key** | `0306b8210eab64eaab31f31f375ddaacdcb53730b77c3e65db37ee6616b442edc7` | — |
+| **Deployment Transaction ID** | `fb7eed06635b756e6caf5ea5067498ee7ebd9d8b3d84d7bbae30a011291c5bd6` | [View Tx](https://testnet.alephium.org/transactions/fb7eed06635b756e6caf5ea5067498ee7ebd9d8b3d84d7bbae30a011291c5bd6) |
+| **Target Contract ID** | `1b6fa33d533325fc3fdf34a88e636008d1e51cafc42b1779751ce1723c7cff00` | — |
+| **Target Contract Address** | `vY3rTEueuyQJtFfEdf9Qs8Q9xppHJ412Uk6XCMK4doJX` | [View Contract](https://testnet.alephium.org/addresses/vY3rTEueuyQJtFfEdf9Qs8Q9xppHJ412Uk6XCMK4doJX) |
+| **Target Method** | `AdminCounter.setValue(newValue: U256)` | — |
+| **Call Argument** | `newValue = 42` | — |
+| **TxScript Code Hash** | `7f4ab0b1f309840fc9faca0a4563bb8e6dab3580add38b5347634d15dbfd13a9` | — |
+| **Contract-Call Transaction ID** | `4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6` | [View Tx](https://testnet.alephium.org/transactions/4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6) |
+| **Confirmation Block Hash** | `000010f1d22db823c90071fe9526c4abe1abcbfdd154baa4582f3c949791c3b0` | — |
+| **On-Chain State Before** | `value = 0` | — |
+| **On-Chain State After** | `value = 42` | — |
 
 ---
 
 ## 3. Independent Signer Reconstruction & Verification
 
 During the signing workflow, Signer 0 and Signer 1 operated independently:
-1. **Input**: Portable `fixtures/example-intent.json`.
-2. **Reconstruction**: The signer engine compiled `SetValueTxScript.ral`, generated the Ralph bytecode, reconstructed the `UnsignedTx` object, and computed the Blake2b hash.
-3. **Comparison**:
-   - Reconstructed `txId`: `8451614c16171ce952cc33c8546cfa8336e0e8034c508f2ebbc36b658eebe304`
-   - Intent `txId`: `8451614c16171ce952cc33c8546cfa8336e0e8034c508f2ebbc36b658eebe304`
-   - **Result**: Byte-for-byte exact match (100% fidelity).
-4. **Signature Output**:
-   - Signer 0: `8eb9c0f05f13ac00e02d125f6ce6458b7a5bcdd30aa880beae99df5ed4619e5366d549f422b88038fc7f809b7b043545b1bad2dc31718823da527c75fdff9e5a`
-   - Signer 1: `79f34e5d97fc71bfe81362302976dd4b98a108f4077733e9338ad2cfc2280ef5209c57962e6bc07d6d48e900402567f0da73049484c63eef596e598495409ef0`
+1. **Input**: Portable `fixtures/example-intent.json` containing proposal metadata and parameter bindings.
+2. **From-Scratch Rebuilding**:
+   - Recompiled `SetValueTxScript.ral` from typed parameter arguments.
+   - Built fresh `P2MPKH` lockup script and canonical `KeyWithIndex[]` unlock script for Signers `[0, 1]`.
+   - Reconstructed the `UnsignedTx` binary payload from raw parameters and computed the Blake2b-256 hash.
+3. **Byte-for-Byte Comparison**:
+   - Reconstructed `txId`: `4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6`
+   - Proposed `txId`: `4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6`
+   - **Verification**: Exact match (100% fidelity).
+4. **Generated Cryptographic Signatures**:
+   - **Signer 0**: `3a0a935739f8af1e9175ee0523fc31b95a79c5c7c78ac954622ca20fa9295c6732f44d02efc39f14084888a0ddb93c8ed01b0d6e863108a7b37a93909925b645`
+   - **Signer 1**: `b8f1c7464dd740f4d297c9ae5ae06484f5582428d4a3ff600470db62273f0a19559dd54957088d20f64c2c0a624e16e263447841db93b8dec2e9712a4b80ffe6`
 
 ---
 
-## 4. Tamper-Resistance Demonstration
+## 4. Tamper-Resistance Invariant Verification
 
-To prove cryptographic integrity, a tamper test was executed where an attacker altered the call parameter from `setValue(42)` to `setValue(100)`:
+To prove cryptographic non-repudiation, the verification suite executes automated tampering mutations:
 
 ```
-[Original Proposal]
-Method Call: setValue(42)
-TxID:        8451614c16171ce952cc33c8546cfa8336e0e8034c508f2ebbc36b658eebe304
+[Scenario A: Argument Mutation]
+Original: setValue(42)  → TxID: 4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6
+Mutated:  setValue(100) → TxID: 9e7632b413a3a9f4b08f9fc8ebbcd00281d3958fca692348579f21575103ddb1
+Signer 0 Signature on Mutated Tx: REJECTED ✅
+Signer 1 Signature on Mutated Tx: REJECTED ✅
 
-[Tampered Proposal]
-Method Call: setValue(100)
-TxID:        a5fffa33ac97e01c032bf051d01e0b36dda4e442ddeab24a05b15646fd829696
-
-[Signature Verification on Tampered Proposal]
-Signer 0: REJECTED ❌ (Hash mismatch)
-Signer 1: REJECTED ❌ (Hash mismatch)
+[Scenario B: Gas Fee Mutation]
+Original: 1,000,000,000,000 attoALPH → TxID: 4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6
+Mutated:  1,000,000,000,001 attoALPH → TxID: e026d61969451deb495e90bd345e2e37a48105659c8430ee18cc3a36c5383b43
+Signer 0 Signature on Mutated Tx: REJECTED ✅
 ```
 
-**Conclusion**: Any change to method arguments, gas budgets, target contracts, or multisig policies modifies the `txId` and permanently prevents authorization by previous signers.
+**Conclusion**: Any tampering with method parameters, contract code hashes, gas budgets, or output destinations changes the transaction hash and causes immediate cryptographic rejection.
 
 ---
 
@@ -77,12 +88,12 @@ Signer 1: REJECTED ❌ (Hash mismatch)
 ```bash
 $ npm test
 
- ✓ test/tamper-resistance.test.ts (4 tests) 20ms
+ ✓ test/tamper-resistance.test.ts (4 tests) 15ms
    ✓ should invalidate signatures if method arguments are tampered
    ✓ should invalidate signatures if gas amount or fee is modified
    ✓ should invalidate signatures if target contract ID is changed
    ✓ should reject a signature generated by an unauthorized key
- ✓ test/multisig-tx.test.ts (5 tests) 209ms
+ ✓ test/multisig-tx.test.ts (5 tests) 236ms
    ✓ should derive a valid 2-of-3 P2MPKH address aligned with Group 0
    ✓ should generate deterministic Ralph TxScript bytecode for AdminCounter.setValue
    ✓ should construct an unsigned multisig transaction and verify byte-for-byte local reconstruction
@@ -95,19 +106,37 @@ Test Files  2 passed (2)
 
 ---
 
-## 6. How to Reproduce from Clean Checkout
+## 6. How to Reproduce on Alephium Testnet
 
 ```bash
-git clone <repo-url>
-cd <repo-dir>
+# 1. Clone repository & install dependencies
+git clone https://github.com/CreativesOnchain/Alephium-Multisig-Workstation.git
+cd Alephium-Multisig-Workstation
 npm install
 npm run compile
+
+# 2. Derive 2-of-3 P2MPKH multisig account (or reuse persistent keys)
 npm run create-multisig
+
+# 3. Fund Deployer (Signer 0) and P2MPKH Multisig Address via faucet:
+#    https://faucet.testnet.alephium.org
+
+# 4. Deploy AdminCounter fixture contract to Testnet
 npm run deploy-fixture
+
+# 5. Propose contract call with real on-chain UTXOs
 npm run build-call -- --method setValue --args 42
+
+# 6. Sign independently with threshold signers
 npm run sign-intent -- --signer 0
 npm run sign-intent -- --signer 1
+
+# 7. Assemble quorum & submit to Testnet node
 npm run assemble-submit
+
+# 8. Query live on-chain state transition & verify tamper resistance
 npm run verify-result
+
+# 9. Run automated test suite
 npm test
 ```
