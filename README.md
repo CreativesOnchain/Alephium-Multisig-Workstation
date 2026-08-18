@@ -19,15 +19,72 @@ This workstation bridges that exact gap:
 
 ## 🌐 Canonical Testnet Proof Run
 
+Every step of this workstation was executed and verified live on **Alephium Testnet**:
+
 | Parameter | On-Chain Value | Explorer Link |
 | :--- | :--- | :--- |
-| **Network** | Alephium Testnet (`wallet-v20.testnet.alephium.org`) | — |
+| **Network** | Alephium Testnet (`https://wallet-v20.testnet.alephium.org`) | — |
+| **Multisig Policy** | 2-of-3 Threshold (`Group 0`) | — |
 | **P2MPKH Multisig Address** | `WyYR4VhAn4ZYJJg9KgQHYMyRUVTEg4DWsqCbvh9SFuxsPQUrPn2zLD3KpHQ5UvQCxYg6L1jnWi2v76V6wYM9mecsFfSjv2si7UdQ82xLrY6KDSbGzMUMLDq2YMzkVsiWW6ea2m` | [View Address](https://testnet.alephium.org/addresses/WyYR4VhAn4ZYJJg9KgQHYMyRUVTEg4DWsqCbvh9SFuxsPQUrPn2zLD3KpHQ5UvQCxYg6L1jnWi2v76V6wYM9mecsFfSjv2si7UdQ82xLrY6KDSbGzMUMLDq2YMzkVsiWW6ea2m) |
 | **Deployment Transaction** | `fb7eed06635b756e6caf5ea5067498ee7ebd9d8b3d84d7bbae30a011291c5bd6` | [View Deployment](https://testnet.alephium.org/transactions/fb7eed06635b756e6caf5ea5067498ee7ebd9d8b3d84d7bbae30a011291c5bd6) |
 | **Deployed Contract** | `vY3rTEueuyQJtFfEdf9Qs8Q9xppHJ412Uk6XCMK4doJX` | [View Contract](https://testnet.alephium.org/addresses/vY3rTEueuyQJtFfEdf9Qs8Q9xppHJ412Uk6XCMK4doJX) |
 | **Multisig Contract-Call Tx** | `4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6` | [View Transaction](https://testnet.alephium.org/transactions/4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6) |
 | **Confirmation Block** | `000010f1d22db823c90071fe9526c4abe1abcbfdd154baa4582f3c949791c3b0` | — |
-| **On-Chain State Transition** | `AdminCounter.value: 0 ➔ 42` | — |
+| **On-Chain State Transition** | `AdminCounter.value: 0 ➔ 42` (authorized by multisig admin) | — |
+
+---
+
+## 🔍 Live On-Chain Verification Suite (`npm run verify-result`)
+
+Running `npm run verify-result` executes a complete 5-layer audit against the live Alephium Testnet node:
+
+```
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Alephium Native Multisig Workstation Verification Suite  
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+━━━ TEST 1: Live On-Chain State Verification ━━━━━━━━━━━━━━
+Querying on-chain state for contract vY3rTEueuyQJtFfEdf9Qs8Q9xppHJ412Uk6XCMK4doJX via https://wallet-v20.testnet.alephium.org...
+  On-Chain Value : 42
+  On-Chain Admin : WyYR4VhAn4ZYJJg9KgQHYMyRUVTEg4DWsqCbvh9SFuxsPQUrPn2zLD3KpHQ5UvQCxYg6L1jnWi2v76V6wYM9mecsFfSjv2si7UdQ82xLrY6KDSbGzMUMLDq2YMzkVsiWW6ea2m
+✅ Live On-Chain State Verified: Value successfully transitioned to 42 with multisig admin authorization.
+
+━━━ TEST 2: Genuine Signer Intent Reconstruction ━━━━━━━━━━
+✅ Independent Reconstruction: Matched proposal byte-for-byte.
+   Reconstructed TxID : 4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6
+
+━━━ TEST 3: Cryptographic Signature Validation ━━━━━━━━━━━
+✅ Signer 0 Signature: VALID (Cryptographically verified against PubKey & TxID)
+✅ Signer 1 Signature: VALID (Cryptographically verified against PubKey & TxID)
+
+━━━ TEST 4: Tamper-Resistance Boundary Proofs ━━━━━━━━━━━━━
+Original Proposal: AdminCounter.setValue(42)
+Original TxID    : 4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6
+
+[Scenario A] Mutating argument to setValue(100)...
+  Tampered TxID : 9e7632b413a3a9f4b08f9fc8ebbcd00281d3958fca692348579f21575103ddb1
+  Signer 0 on Tampered Tx: REJECTED ✅
+  Signer 1 on Tampered Tx: REJECTED ✅
+
+[Scenario B] Mutating gas price by +1 attoALPH...
+  Gas-Tampered TxID: e026d61969451deb495e90bd345e2e37a48105659c8430ee18cc3a36c5383b43
+  Signer 0 on Gas-Tampered Tx: REJECTED ✅
+
+✅ Tamper-Resistance Invariants Proven: Any modification to call arguments, code hash, or gas parameters immediately invalidates all signatures.
+
+━━━ TEST 5: Execution Receipt Verification ━━━━━━━━━━━━━━━━
+  Status          : CONFIRMED
+  Transaction ID  : 4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6
+  Block Hash      : 000010f1d22db823c90071fe9526c4abe1abcbfdd154baa4582f3c949791c3b0
+  Target Contract : 1b6fa33d533325fc3fdf34a88e636008d1e51cafc42b1779751ce1723c7cff00
+  Method Executed : setValue([{"name":"newValue","type":"U256","value":"42"}])
+  Signatures Used : Signer[0], Signer[1]
+  Explorer Link   : https://testnet.alephium.org/transactions/4688e44492897354fd7dd3832410f2b03bf18da6c6797f645cbaf1cd931e54a6
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  🎉 All Canonical Verification & Tamper Checks Passed!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
 
 ---
 
